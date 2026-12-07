@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="pathsTitle pathsDesc">
+  <title id="pathsTitle">点查与范围查的路径对比</title>
+  <desc id="pathsDesc">点查从根页经过中间页到叶子页，读三页；范围查先定位到起点叶子，再顺着叶子页之间的链表往后读。</desc>
+
+  <style>
+    .serif { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; }
+    .sans  { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+    .mono  { font-family: "JetBrains Mono", "Consolas", "Menlo", monospace; }
+  </style>
+
+  <defs>
+    <pattern id="paperDots2" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#7A3B2A" opacity="0.07"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="720" fill="#FBF7F1"/>
+  <rect width="1200" height="720" fill="url(#paperDots2)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="718.5" rx="20" fill="none" stroke="#E7DDD0" stroke-width="1.5"/>
+
+  <!-- 页眉 -->
+  <g transform="translate(64,44)">
+    <rect width="152" height="36" rx="18" fill="#FFF8EE" stroke="#7A3B2A" stroke-width="1.5"/>
+    <text x="76" y="18" text-anchor="middle" dominant-baseline="middle" class="serif" font-size="15" font-weight="700" fill="#7A3B2A" letter-spacing="1">查询路径</text>
+  </g>
+  <text x="64" y="126" class="serif" font-size="40" font-weight="700">
+    <tspan fill="#6B2A1E">点查</tspan><tspan fill="#B8322B"> vs </tspan><tspan fill="#1F1C1A">范围查</tspan>
+  </text>
+  <text x="64" y="162" class="sans" font-size="17" fill="#5C544D">同一棵树，两条走法：点查看树高，范围查看链表</text>
+
+  <!-- 左：点查 -->
+  <g>
+    <rect x="48" y="190" width="540" height="420" rx="16" fill="#FFF8EE" stroke="#E7DDD0" stroke-width="1.5"/>
+    <text x="80" y="232" class="serif" font-size="22" font-weight="700" fill="#2C3E6B">点查：id = 100</text>
+    <text x="80" y="257" class="sans" font-size="13" fill="#5C544D">从根到叶子，3 次页读</text>
+
+    <!-- 树：弱连接 -->
+    <g stroke="#D9BF9A" stroke-width="1.2" fill="none">
+      <path d="M318 314 V332 H210 V351"/>
+      <path d="M318 332 H426 V351"/>
+      <path d="M210 389 V410 H150 V433"/>
+      <path d="M210 410 H318 V433"/>
+      <path d="M426 389 V410 H318 V433"/>
+      <path d="M426 410 H486 V433"/>
+    </g>
+
+    <!-- 树：高亮路径 -->
+    <g stroke="#2C3E6B" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M318 314 V332 H210 V351"/>
+      <path d="M210 389 V410 H150 V433"/>
+    </g>
+
+    <!-- 节点 -->
+    <rect x="238" y="270" width="160" height="44" rx="10" fill="#2C3E6B"/>
+    <text x="318" y="292" text-anchor="middle" dominant-baseline="middle" class="serif" font-size="15" font-weight="700" fill="#FFF8EE">根页</text>
+
+    <rect x="145" y="351" width="130" height="38" rx="8" fill="#F6E6D0" stroke="#2C3E6B" stroke-width="2.5"/>
+    <text x="210" y="370" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="12" fill="#2C3E6B" font-weight="700">中间页</text>
+
+    <rect x="361" y="351" width="130" height="38" rx="8" fill="#F6E6D0" stroke="#D9BF9A" stroke-width="1.5"/>
+    <text x="426" y="370" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="12" fill="#5C544D">中间页</text>
+
+    <rect x="95" y="433" width="110" height="38" rx="8" fill="#2C3E6B"/>
+    <text x="150" y="452" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="12" font-weight="700" fill="#FFF8EE">叶子页</text>
+
+    <rect x="263" y="433" width="110" height="38" rx="8" fill="#FFF8EE" stroke="#D9BF9A" stroke-width="1.5"/>
+    <text x="318" y="452" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="12" fill="#5C544D">叶子页</text>
+
+    <rect x="431" y="433" width="110" height="38" rx="8" fill="#FFF8EE" stroke="#D9BF9A" stroke-width="1.5"/>
+    <text x="486" y="452" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="12" fill="#5C544D">叶子页</text>
+
+    <text x="80" y="520" class="sans" font-size="14" fill="#2C3E6B">路径固定：根 → 中间 → 叶子</text>
+    <text x="80" y="546" class="sans" font-size="12" fill="#5C544D">根页通常常驻内存，实际约读 2 页</text>
+    <text x="80" y="580" class="sans" font-size="13" font-weight="700" fill="#2C3E6B">读 3 页，不会多扫</text>
+  </g>
+
+  <!-- 右：范围查 -->
+  <g>
+    <rect x="612" y="190" width="540" height="420" rx="16" fill="#FFF8EE" stroke="#E7DDD0" stroke-width="1.5"/>
+    <text x="644" y="232" class="serif" font-size="22" font-weight="700" fill="#6B2A1E">范围查：id 在 100 到 200</text>
+    <text x="644" y="257" class="sans" font-size="13" fill="#5C544D">定位起点，顺着链表读</text>
+
+    <g stroke="#D9BF9A" stroke-width="1.2" fill="none">
+      <path d="M882 314 V332 H774 V351"/>
+      <path d="M882 332 H990 V351"/>
+      <path d="M774 389 V410 H714 V433"/>
+      <path d="M774 410 H882 V433"/>
+      <path d="M990 389 V410 H882 V433"/>
+      <path d="M990 410 H1050 V433"/>
+    </g>
+
+    <g stroke="#B8322B" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M882 314 V332 H774 V351"/>
+      <path d="M774 389 V410 H714 V433"/>
+    </g>
+
+    <!-- 叶子之间的链表：向后读 -->
+    <g fill="#B8322B">
+      <g transform="translate(769,452)">
+        <line x1="0" y1="0" x2="58" y2="0" stroke="#B8322B" stroke-width="3"/>
+        <path d="M58,0 L50,-4.5 L50,4.5 Z"/>
+      </g>
+      <g transform="translate(937,452)">
+        <line x1="0" y1="0" x2="58" y2="0" stroke="#B8322B" stroke-width="3"/>
+        <path d="M58,0 L50,-4.5 L50,4.5 Z"/>
+      </g>
+    </g>
+
+    <rect x="802" y="270" width="160" height="44" rx="10" fill="#FFF8EE" stroke="#C39A6B" stroke-width="2"/>
+    <text x="882" y="292" text-anchor="middle" dominant-baseline="middle" class="serif" font-size="15" font-weight="700" fill="#6B2A1E">根页</text>
+
+    <rect x="709" y="351" width="130" height="38" rx="8" fill="#F6E6D0" stroke="#C39A6B" stroke-width="2"/>
+    <text x="774" y="370" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="12" fill="#6B2A1E" font-weight="700">中间页</text>
+
+    <rect x="925" y="351" width="130" height="38" rx="8" fill="#F6E6D0" stroke="#D9BF9A" stroke-width="1.5"/>
+    <text x="990" y="370" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="12" fill="#5C544D">中间页</text>
+
+    <rect x="659" y="433" width="110" height="38" rx="8" fill="#B8322B"/>
+    <text x="714" y="452" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="12" font-weight="700" fill="#FFF8EE">叶子页</text>
+
+    <rect x="827" y="433" width="110" height="38" rx="8" fill="#FFF8EE" stroke="#C39A6B" stroke-width="1.5"/>
+    <text x="882" y="452" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="12" fill="#5C544D">叶子页</text>
+
+    <rect x="995" y="433" width="110" height="38" rx="8" fill="#FFF8EE" stroke="#C39A6B" stroke-width="1.5"/>
+    <text x="1050" y="452" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="12" fill="#5C544D">叶子页</text>
+
+    <text x="882" y="505" text-anchor="middle" class="sans" font-size="14" fill="#B8322B">顺着叶子链表往后读</text>
+
+    <text x="644" y="570" class="sans" font-size="12" fill="#5C544D">定位到 100 所在的叶子，再读到 200</text>
+    <text x="644" y="594" class="sans" font-size="13" font-weight="700" fill="#6B2A1E">1 次定位 + N 页顺序读</text>
+  </g>
+
+  <!-- 页脚 -->
+  <text x="600" y="650" text-anchor="middle" class="sans" font-size="16" fill="#5C544D">点查看树高，范围查看链表</text>
+  <text x="64" y="700" class="sans" font-size="12" fill="#5C544D">陌阡 · 面试题图解 · 02</text>
+  <g transform="translate(1070,670) rotate(-4)">
+    <rect width="66" height="30" rx="4" fill="#C8322D"/>
+    <rect x="3" y="3" width="60" height="24" rx="2" fill="none" stroke="#FFF4EA" stroke-width="1.5" opacity="0.85"/>
+    <text x="33" y="15" text-anchor="middle" dominant-baseline="middle" class="serif" font-size="15" font-weight="700" fill="#FFF4EA" letter-spacing="2">陌阡</text>
+  </g>
+</svg>

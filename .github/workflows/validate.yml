@@ -1,0 +1,24 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check example docs
+        run: |
+          python scripts/check_doc.py references/example-hashmap.md
+          python scripts/check_doc.py "examples/mysql-b-plus-tree/MySQL为什么用B+树-中级.md"

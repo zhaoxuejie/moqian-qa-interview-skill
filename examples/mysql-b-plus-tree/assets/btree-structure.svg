@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" role="img" aria-labelledby="btreeTitle btreeDesc">
+  <title id="btreeTitle">B+ 树结构：目录在上，数据在下</title>
+  <desc id="btreeDesc">根页和中间页只存键与子页号，所有数据都在最底层的叶子页；叶子页之间用双向链表连接，范围查询顺着链表读。</desc>
+
+  <style>
+    .serif { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; }
+    .sans  { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+    .mono  { font-family: "JetBrains Mono", "Consolas", "Menlo", monospace; }
+  </style>
+
+  <defs>
+    <pattern id="paperDots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#7A3B2A" opacity="0.07"/>
+    </pattern>
+  </defs>
+
+  <!-- 纸底 + 细点阵 -->
+  <rect width="1200" height="820" fill="#FBF7F1"/>
+  <rect width="1200" height="820" fill="url(#paperDots)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="818.5" rx="20" fill="none" stroke="#E7DDD0" stroke-width="1.5"/>
+
+  <!-- 页眉 -->
+  <g transform="translate(64,44)">
+    <rect width="186" height="36" rx="18" fill="#FFF8EE" stroke="#7A3B2A" stroke-width="1.5"/>
+    <text x="93" y="18" text-anchor="middle" dominant-baseline="middle" class="serif" font-size="15" font-weight="700" fill="#7A3B2A" letter-spacing="1">MySQL · InnoDB</text>
+  </g>
+
+  <text x="64" y="126" class="serif" font-size="40" font-weight="700">
+    <tspan fill="#6B2A1E">B+ 树：</tspan><tspan fill="#1F1C1A">目录在上，数据在下</tspan>
+  </text>
+  <text x="64" y="162" class="sans" font-size="17" fill="#5C544D">根页 → 中间页 → 叶子页；所有数据只在最底层</text>
+
+  <!-- 根页 -->
+  <rect x="450" y="206" width="300" height="66" rx="14" fill="#2C3E6B"/>
+  <text x="600" y="233" text-anchor="middle" dominant-baseline="middle" class="serif" font-size="20" font-weight="700" fill="#FFF8EE">根页：只存目录</text>
+  <text x="600" y="257" text-anchor="middle" dominant-baseline="middle" class="mono" font-size="12" fill="#D9BF9A">键 + 子页号</text>
+
+  <!-- 连接：根到中间 -->
+  <g stroke="#2C3E6B" stroke-width="2" fill="none">
+    <path d="M600 272 V300 H360 V340"/>
+    <path d="M600 300 H840 V340"/>
+  </g>
+  <circle cx="600" cy="300" r="3" fill="#2C3E6B"/>
+
+  <!-- 中间页 -->
+  <g>
+    <rect x="240" y="340" width="240" height="62" rx="12" fill="#F6E6D0" stroke="#7A3B2A" stroke-width="1.5"/>
+    <text x="360" y="366" text-anchor="middle" dominant-baseline="middle" class="serif" font-size="18" font-weight="700" fill="#6B2A1E">中间页</text>
+    <text x="360" y="388" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="12" fill="#5C544D">继续指路</text>
+  </g>
+  <g>
+    <rect x="720" y="340" width="240" height="62" rx="12" fill="#F6E6D0" stroke="#7A3B2A" stroke-width="1.5"/>
+    <text x="840" y="366" text-anchor="middle" dominant-baseline="middle" class="serif" font-size="18" font-weight="700" fill="#6B2A1E">中间页</text>
+    <text x="840" y="388" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="12" fill="#5C544D">继续指路</text>
+  </g>
+
+  <!-- 连接：中间到叶子 -->
+  <g stroke="#2C3E6B" stroke-width="1.8" fill="none">
+    <path d="M360 402 V445 H200 V490"/>
+    <path d="M360 445 H470 V490"/>
+    <path d="M840 402 V445 H730 V490"/>
+    <path d="M840 445 H1000 V490"/>
+  </g>
+  <circle cx="360" cy="445" r="2.6" fill="#2C3E6B"/>
+  <circle cx="840" cy="445" r="2.6" fill="#2C3E6B"/>
+
+  <!-- 叶子页 -->
+  <g>
+    <rect x="90" y="490" width="220" height="110" rx="12" fill="#FFF8EE" stroke="#C39A6B" stroke-width="1.5"/>
+    <text x="200" y="520" text-anchor="middle" dominant-baseline="middle" class="serif" font-size="18" font-weight="700" fill="#6B2A1E">叶子页 1</text>
+    <text x="200" y="543" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="13" fill="#5C544D">存整行数据</text>
+    <line x1="120" y1="565" x2="280" y2="565" stroke="#C39A6B" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+    <line x1="120" y1="581" x2="252" y2="581" stroke="#C39A6B" stroke-width="6" stroke-linecap="round" opacity="0.22"/>
+  </g>
+  <g>
+    <rect x="360" y="490" width="220" height="110" rx="12" fill="#FFF8EE" stroke="#C39A6B" stroke-width="1.5"/>
+    <text x="470" y="520" text-anchor="middle" dominant-baseline="middle" class="serif" font-size="18" font-weight="700" fill="#6B2A1E">叶子页 2</text>
+    <text x="470" y="543" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="13" fill="#5C544D">存整行数据</text>
+    <line x1="390" y1="565" x2="550" y2="565" stroke="#C39A6B" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+    <line x1="390" y1="581" x2="522" y2="581" stroke="#C39A6B" stroke-width="6" stroke-linecap="round" opacity="0.22"/>
+  </g>
+  <g>
+    <rect x="620" y="490" width="220" height="110" rx="12" fill="#FFF8EE" stroke="#C39A6B" stroke-width="1.5"/>
+    <text x="730" y="520" text-anchor="middle" dominant-baseline="middle" class="serif" font-size="18" font-weight="700" fill="#6B2A1E">叶子页 3</text>
+    <text x="730" y="543" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="13" fill="#5C544D">存整行数据</text>
+    <line x1="650" y1="565" x2="810" y2="565" stroke="#C39A6B" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+    <line x1="650" y1="581" x2="782" y2="581" stroke="#C39A6B" stroke-width="6" stroke-linecap="round" opacity="0.22"/>
+  </g>
+  <g>
+    <rect x="890" y="490" width="220" height="110" rx="12" fill="#FFF8EE" stroke="#C39A6B" stroke-width="1.5"/>
+    <text x="1000" y="520" text-anchor="middle" dominant-baseline="middle" class="serif" font-size="18" font-weight="700" fill="#6B2A1E">叶子页 4</text>
+    <text x="1000" y="543" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="13" fill="#5C544D">存整行数据</text>
+    <line x1="920" y1="565" x2="1080" y2="565" stroke="#C39A6B" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+    <line x1="920" y1="581" x2="1052" y2="581" stroke="#C39A6B" stroke-width="6" stroke-linecap="round" opacity="0.22"/>
+  </g>
+
+  <!-- 叶子页之间的双向链表：朱砂只用于焦点 -->
+  <g fill="#B8322B">
+    <g transform="translate(312,545)">
+      <line x1="0" y1="0" x2="46" y2="0" stroke="#B8322B" stroke-width="2.4"/>
+      <path d="M0,0 L7,-4 L7,4 Z"/>
+      <path d="M46,0 L39,-4 L39,4 Z"/>
+    </g>
+    <g transform="translate(582,545)">
+      <line x1="0" y1="0" x2="36" y2="0" stroke="#B8322B" stroke-width="2.4"/>
+      <path d="M0,0 L7,-4 L7,4 Z"/>
+      <path d="M36,0 L29,-4 L29,4 Z"/>
+    </g>
+    <g transform="translate(842,545)">
+      <line x1="0" y1="0" x2="46" y2="0" stroke="#B8322B" stroke-width="2.4"/>
+      <path d="M0,0 L7,-4 L7,4 Z"/>
+      <path d="M46,0 L39,-4 L39,4 Z"/>
+    </g>
+  </g>
+
+  <!-- 链表说明 -->
+  <path d="M90 632 V648 H1110 V632" fill="none" stroke="#B8322B" stroke-width="1.8"/>
+  <text x="600" y="673" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="16" fill="#B8322B">叶子页之间用双向链表相连：范围查询顺着这条链读</text>
+
+  <!-- 两句结论 -->
+  <g>
+    <rect x="64" y="702" width="520" height="64" rx="10" fill="#F6E6D0"/>
+    <text x="84" y="726" dominant-baseline="middle" class="sans" font-size="15" font-weight="700" fill="#2C3E6B">点查</text>
+    <text x="132" y="726" dominant-baseline="middle" class="sans" font-size="14" fill="#5C544D">根 → 中间 → 叶子，3 次页读</text>
+    <text x="84" y="748" dominant-baseline="middle" class="sans" font-size="12" fill="#5C544D">根页通常常驻内存，实际约 2 次</text>
+  </g>
+  <g>
+    <rect x="616" y="702" width="520" height="64" rx="10" fill="#F6E6D0"/>
+    <text x="636" y="726" dominant-baseline="middle" class="sans" font-size="15" font-weight="700" fill="#6B2A1E">范围查</text>
+    <text x="696" y="726" dominant-baseline="middle" class="sans" font-size="14" fill="#5C544D">定位起点后顺链表读，不回根</text>
+    <text x="636" y="748" dominant-baseline="middle" class="sans" font-size="12" fill="#5C544D">一次定位 + N 页顺序读</text>
+  </g>
+
+  <!-- 页脚 -->
+  <text x="64" y="800" class="sans" font-size="12" fill="#5C544D">陌阡 · 面试题图解 · 01</text>
+  <g transform="translate(1070,774) rotate(-4)">
+    <rect width="66" height="30" rx="4" fill="#C8322D"/>
+    <rect x="3" y="3" width="60" height="24" rx="2" fill="none" stroke="#FFF4EA" stroke-width="1.5" opacity="0.85"/>
+    <text x="33" y="15" text-anchor="middle" dominant-baseline="middle" class="serif" font-size="15" font-weight="700" fill="#FFF4EA" letter-spacing="2">陌阡</text>
+  </g>
+</svg>
